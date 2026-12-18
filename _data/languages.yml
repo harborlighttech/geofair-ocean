@@ -1,0 +1,47 @@
+# Languages offered in the "Primary language" dropdown of the Issue form, and the
+# names shown for language codes on resource pages. The form displays `label`;
+# the resource file stores `id` (a BCP 47 / ISO 639-1 code, RDA element 4).
+# Any valid BCP 47 code is accepted in front matter; this list only drives the
+# form and the display names. Keep it in the order you want the dropdown to show.
+- id: en
+  label: English
+- id: es
+  label: Spanish
+- id: fr
+  label: French
+- id: de
+  label: German
+- id: pt
+  label: Portuguese
+- id: it
+  label: Italian
+- id: nl
+  label: Dutch
+- id: ja
+  label: Japanese
+- id: zh
+  label: Chinese
+- id: ko
+  label: Korean
+- id: ru
+  label: Russian
+- id: ar
+  label: Arabic
+- id: hi
+  label: Hindi
+- id: id
+  label: Indonesian
+- id: sv
+  label: Swedish
+- id: "no"
+  label: Norwegian
+- id: da
+  label: Danish
+- id: fi
+  label: Finnish
+- id: pl
+  label: Polish
+- id: tr
+  label: Turkish
+- id: el
+  label: Greek

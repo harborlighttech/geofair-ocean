@@ -110,7 +110,10 @@ layout: default
         <dt>Version date</dt>
         <dd><time datetime="{{ r.version_date | date: '%Y-%m-%d' }}">{{ r.version_date | date: "%-d %B %Y" }}</time></dd>
         <dt>Language</dt>
-        <dd>{{ r.language | default: "en" }}</dd>
+        {%- assign lang_code = r.language | default: "en" %}
+        {%- assign lang_name = "" %}
+        {%- for lx in site.data.languages %}{% assign lx_id = lx.id | append: "" %}{% if lx_id == lang_code %}{% assign lang_name = lx.label %}{% endif %}{% endfor %}
+        <dd><span lang="{{ lang_code }}" title="{{ lang_code }}">{{ lang_name | default: lang_code }}</span></dd>
         {%- if r.keywords and r.keywords.size > 0 %}
         <dt>Keywords</dt>
         <dd>{{ r.keywords | join: ", " }}</dd>
