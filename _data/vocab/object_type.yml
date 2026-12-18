@@ -4,6 +4,10 @@
 #   datacite  - the exact resourceTypeGeneral value
 #   coar      - the COAR Resource Types 3.2 concept URI (PURL), when one exists
 #   dcmi      - the DCMI Type class DataCite suggests as its Dublin Core mapping
+#   nvs       - the NERC Vocabulary Server N06 concept URI (NERC Environmental Data
+#               Centres DataCite General Resource Types, 15 terms from the DataCite 4.0
+#               list); nvs_match is `exact` (also listed in same_as) or `broad`
+#               (emitted as broadMatch) for newer DataCite values N06 lacks
 # Emitted in the JSON-LD as schema:additionalType, one value per term: the COAR
 # URI when present, else the DCMI URI, else the DataCite value as text. The emitted
 # value must be unique per term (CI checks), which is why ComputationalNotebook
@@ -21,9 +25,11 @@ terms:
     label: Audiovisual
     definition: A moving visual sequence, which may include sound, such as a film or video.
     datacite: Audiovisual
+    nvs: http://vocab.nerc.ac.uk/collection/N06/current/N0600001/
+    nvs_match: exact
     coar: http://purl.org/coar/resource_type/c_8a7e
     dcmi: http://purl.org/dc/dcmitype/MovingImage
-    same_as: [http://purl.org/coar/resource_type/c_8a7e, http://purl.org/dc/dcmitype/MovingImage]
+    same_as: [http://purl.org/coar/resource_type/c_8a7e, http://purl.org/dc/dcmitype/MovingImage, http://vocab.nerc.ac.uk/collection/N06/current/N0600001/]
   - id: award
     label: Award
     definition: Support given to people or organisations for research, study or training, such as a grant or scholarship.
@@ -33,6 +39,8 @@ terms:
     label: Book
     definition: A bound, multi-page work of writing or images.
     datacite: Book
+    nvs: http://vocab.nerc.ac.uk/collection/N06/current/N0600013/
+    nvs_match: broad
     coar: http://purl.org/coar/resource_type/c_2f33
     dcmi: http://purl.org/dc/dcmitype/Text
     same_as: [http://purl.org/coar/resource_type/c_2f33]
@@ -40,6 +48,8 @@ terms:
     label: Book chapter
     definition: A major division of a book.
     datacite: BookChapter
+    nvs: http://vocab.nerc.ac.uk/collection/N06/current/N0600013/
+    nvs_match: broad
     coar: http://purl.org/coar/resource_type/c_3248
     dcmi: http://purl.org/dc/dcmitype/Text
     same_as: [http://purl.org/coar/resource_type/c_3248]
@@ -47,12 +57,16 @@ terms:
     label: Collection
     definition: A group of resources, of one or mixed types, described as a group with its parts also described separately.
     datacite: Collection
+    nvs: http://vocab.nerc.ac.uk/collection/N06/current/N0600002/
+    nvs_match: exact
     dcmi: http://purl.org/dc/dcmitype/Collection
-    same_as: [http://purl.org/dc/dcmitype/Collection]
+    same_as: [http://purl.org/dc/dcmitype/Collection, http://vocab.nerc.ac.uk/collection/N06/current/N0600002/]
   - id: computational-notebook
     label: Computational notebook
     definition: A virtual notebook environment used for literate programming (Jupyter, R Markdown, Quarto).
     datacite: ComputationalNotebook
+    nvs: http://vocab.nerc.ac.uk/collection/N06/current/N0600011/
+    nvs_match: broad
     broad_match: http://purl.org/coar/resource_type/c_5ce6
     dcmi: http://purl.org/dc/dcmitype/InteractiveResource
     same_as: [http://purl.org/dc/dcmitype/InteractiveResource]
@@ -60,6 +74,8 @@ terms:
     label: Conference paper
     definition: An article written with the aim of being accepted at a conference.
     datacite: ConferencePaper
+    nvs: http://vocab.nerc.ac.uk/collection/N06/current/N0600013/
+    nvs_match: broad
     coar: http://purl.org/coar/resource_type/c_5794
     dcmi: http://purl.org/dc/dcmitype/Text
     same_as: [http://purl.org/coar/resource_type/c_5794]
@@ -67,6 +83,8 @@ terms:
     label: Conference proceeding
     definition: A collection of academic papers published from an academic conference.
     datacite: ConferenceProceeding
+    nvs: http://vocab.nerc.ac.uk/collection/N06/current/N0600013/
+    nvs_match: broad
     coar: http://purl.org/coar/resource_type/c_f744
     dcmi: http://purl.org/dc/dcmitype/Text
     same_as: [http://purl.org/coar/resource_type/c_f744]
@@ -74,20 +92,26 @@ terms:
     label: Data paper
     definition: A factual publication that identifies and describes specific data to make it easier to find and reuse.
     datacite: DataPaper
+    nvs: http://vocab.nerc.ac.uk/collection/N06/current/N0600003/
+    nvs_match: exact
     coar: http://purl.org/coar/resource_type/c_beb9
     dcmi: http://purl.org/dc/dcmitype/Text
-    same_as: [http://purl.org/coar/resource_type/c_beb9]
+    same_as: [http://purl.org/coar/resource_type/c_beb9, http://vocab.nerc.ac.uk/collection/N06/current/N0600003/]
   - id: dataset
     label: Dataset
     definition: Data organised in a defined structure.
     datacite: Dataset
+    nvs: http://vocab.nerc.ac.uk/collection/N06/current/N0600004/
+    nvs_match: exact
     coar: http://purl.org/coar/resource_type/c_ddb1
     dcmi: http://purl.org/dc/dcmitype/Dataset
-    same_as: [http://purl.org/coar/resource_type/c_ddb1, http://purl.org/dc/dcmitype/Dataset]
+    same_as: [http://purl.org/coar/resource_type/c_ddb1, http://purl.org/dc/dcmitype/Dataset, http://vocab.nerc.ac.uk/collection/N06/current/N0600004/]
   - id: dissertation
     label: Dissertation
     definition: An extended written essay or thesis, often by a doctoral candidate.
     datacite: Dissertation
+    nvs: http://vocab.nerc.ac.uk/collection/N06/current/N0600013/
+    nvs_match: broad
     coar: http://purl.org/coar/resource_type/c_46ec
     dcmi: http://purl.org/dc/dcmitype/Text
     same_as: [http://purl.org/coar/resource_type/c_46ec]
@@ -95,31 +119,41 @@ terms:
     label: Event
     definition: A non-persistent, time-based occurrence, such as a webcast or conference.
     datacite: Event
+    nvs: http://vocab.nerc.ac.uk/collection/N06/current/N0600005/
+    nvs_match: exact
     dcmi: http://purl.org/dc/dcmitype/Event
-    same_as: [http://purl.org/dc/dcmitype/Event]
+    same_as: [http://purl.org/dc/dcmitype/Event, http://vocab.nerc.ac.uk/collection/N06/current/N0600005/]
   - id: image
     label: Image
     definition: A visual representation other than text, such as a drawing or photograph.
     datacite: Image
+    nvs: http://vocab.nerc.ac.uk/collection/N06/current/N0600006/
+    nvs_match: exact
     coar: http://purl.org/coar/resource_type/c_c513
     dcmi: http://purl.org/dc/dcmitype/Image
-    same_as: [http://purl.org/coar/resource_type/c_c513, http://purl.org/dc/dcmitype/Image]
+    same_as: [http://purl.org/coar/resource_type/c_c513, http://purl.org/dc/dcmitype/Image, http://vocab.nerc.ac.uk/collection/N06/current/N0600006/]
   - id: instrument
     label: Instrument
     definition: A physical device or tool used to obtain, measure or analyse data.
     datacite: Instrument
+    nvs: http://vocab.nerc.ac.uk/collection/N06/current/N0600009/
+    nvs_match: broad
     same_as: []
   - id: interactive-resource
     label: Interactive resource
     definition: A resource that requires user interaction to be understood or used, such as a training module or query portal.
     datacite: InteractiveResource
+    nvs: http://vocab.nerc.ac.uk/collection/N06/current/N0600007/
+    nvs_match: exact
     coar: http://purl.org/coar/resource_type/c_e9a0
     dcmi: http://purl.org/dc/dcmitype/InteractiveResource
-    same_as: [http://purl.org/coar/resource_type/c_e9a0, http://purl.org/dc/dcmitype/InteractiveResource]
+    same_as: [http://purl.org/coar/resource_type/c_e9a0, http://purl.org/dc/dcmitype/InteractiveResource, http://vocab.nerc.ac.uk/collection/N06/current/N0600007/]
   - id: journal
     label: Journal
     definition: A scholarly publication of articles issued regularly.
     datacite: Journal
+    nvs: http://vocab.nerc.ac.uk/collection/N06/current/N0600013/
+    nvs_match: broad
     coar: http://purl.org/coar/resource_type/c_0640
     dcmi: http://purl.org/dc/dcmitype/Text
     same_as: [http://purl.org/coar/resource_type/c_0640]
@@ -127,6 +161,8 @@ terms:
     label: Journal article
     definition: A written piece on a topic that forms a separate part of a journal.
     datacite: JournalArticle
+    nvs: http://vocab.nerc.ac.uk/collection/N06/current/N0600013/
+    nvs_match: broad
     coar: http://purl.org/coar/resource_type/c_6501
     dcmi: http://purl.org/dc/dcmitype/Text
     same_as: [http://purl.org/coar/resource_type/c_6501]
@@ -134,11 +170,15 @@ terms:
     label: Model
     definition: A conceptual, graphical, mathematical or visual representation of empirical objects, phenomena or processes.
     datacite: Model
-    same_as: []
+    nvs: http://vocab.nerc.ac.uk/collection/N06/current/N0600008/
+    nvs_match: exact
+    same_as: [http://vocab.nerc.ac.uk/collection/N06/current/N0600008/]
   - id: output-management-plan
     label: Output management plan
     definition: A formal document describing how research outputs are handled during and after a project (a data management plan).
     datacite: OutputManagementPlan
+    nvs: http://vocab.nerc.ac.uk/collection/N06/current/N0600013/
+    nvs_match: broad
     coar: http://purl.org/coar/resource_type/c_ab20
     dcmi: http://purl.org/dc/dcmitype/Text
     same_as: [http://purl.org/coar/resource_type/c_ab20]
@@ -146,6 +186,8 @@ terms:
     label: Peer review
     definition: An evaluation of scientific or professional work by others in the same field.
     datacite: PeerReview
+    nvs: http://vocab.nerc.ac.uk/collection/N06/current/N0600013/
+    nvs_match: broad
     coar: http://purl.org/coar/resource_type/H9BQ-739P
     dcmi: http://purl.org/dc/dcmitype/Text
     same_as: [http://purl.org/coar/resource_type/H9BQ-739P]
@@ -153,8 +195,10 @@ terms:
     label: Physical object
     definition: A tangible object or substance, such as an artefact or specimen.
     datacite: PhysicalObject
+    nvs: http://vocab.nerc.ac.uk/collection/N06/current/N0600009/
+    nvs_match: exact
     dcmi: http://purl.org/dc/dcmitype/PhysicalObject
-    same_as: [http://purl.org/dc/dcmitype/PhysicalObject]
+    same_as: [http://purl.org/dc/dcmitype/PhysicalObject, http://vocab.nerc.ac.uk/collection/N06/current/N0600009/]
   - id: poster
     label: Poster
     definition: A visual summary of research presented at a conference or meeting.
@@ -165,6 +209,8 @@ terms:
     label: Preprint
     definition: A version of a scholarly paper shared before formal peer review and journal publication.
     datacite: Preprint
+    nvs: http://vocab.nerc.ac.uk/collection/N06/current/N0600013/
+    nvs_match: broad
     coar: http://purl.org/coar/resource_type/c_816b
     dcmi: http://purl.org/dc/dcmitype/Text
     same_as: [http://purl.org/coar/resource_type/c_816b]
@@ -183,6 +229,8 @@ terms:
     label: Report
     definition: A document that organises information for a specific audience and purpose.
     datacite: Report
+    nvs: http://vocab.nerc.ac.uk/collection/N06/current/N0600013/
+    nvs_match: broad
     coar: http://purl.org/coar/resource_type/c_93fc
     dcmi: http://purl.org/dc/dcmitype/Text
     same_as: [http://purl.org/coar/resource_type/c_93fc]
@@ -190,32 +238,42 @@ terms:
     label: Service
     definition: An organised system of staff, equipment or other resources that supplies a function to end users.
     datacite: Service
+    nvs: http://vocab.nerc.ac.uk/collection/N06/current/N0600010/
+    nvs_match: exact
     dcmi: http://purl.org/dc/dcmitype/Service
-    same_as: [http://purl.org/dc/dcmitype/Service]
+    same_as: [http://purl.org/dc/dcmitype/Service, http://vocab.nerc.ac.uk/collection/N06/current/N0600010/]
   - id: software
     label: Software
     definition: A computer program, in source or compiled form, that supports scholarly research; notebooks use Computational notebook.
     datacite: Software
+    nvs: http://vocab.nerc.ac.uk/collection/N06/current/N0600011/
+    nvs_match: exact
     coar: http://purl.org/coar/resource_type/c_5ce6
     dcmi: http://purl.org/dc/dcmitype/Software
-    same_as: [http://purl.org/coar/resource_type/c_5ce6, http://purl.org/dc/dcmitype/Software]
+    same_as: [http://purl.org/coar/resource_type/c_5ce6, http://purl.org/dc/dcmitype/Software, http://vocab.nerc.ac.uk/collection/N06/current/N0600011/]
   - id: sound
     label: Sound
     definition: A resource primarily meant to be heard, such as an audio recording or podcast.
     datacite: Sound
+    nvs: http://vocab.nerc.ac.uk/collection/N06/current/N0600012/
+    nvs_match: exact
     coar: http://purl.org/coar/resource_type/c_18cc
     dcmi: http://purl.org/dc/dcmitype/Sound
-    same_as: [http://purl.org/coar/resource_type/c_18cc, http://purl.org/dc/dcmitype/Sound]
+    same_as: [http://purl.org/coar/resource_type/c_18cc, http://purl.org/dc/dcmitype/Sound, http://vocab.nerc.ac.uk/collection/N06/current/N0600012/]
   - id: standard
     label: Standard
     definition: Something established by authority, custom or general consent as a model or point of reference.
     datacite: Standard
+    nvs: http://vocab.nerc.ac.uk/collection/N06/current/N0600013/
+    nvs_match: broad
     dcmi: http://purl.org/dc/dcmitype/Text
     same_as: []
   - id: study-registration
     label: Study registration
     definition: A time-stamped description of a research plan, shared in a registry before the study is conducted.
     datacite: StudyRegistration
+    nvs: http://vocab.nerc.ac.uk/collection/N06/current/N0600013/
+    nvs_match: broad
     coar: http://purl.org/coar/resource_type/YZ1N-ZFT9
     coar_match: close
     dcmi: http://purl.org/dc/dcmitype/Text
@@ -224,18 +282,24 @@ terms:
     label: Text
     definition: A resource consisting mainly of words for reading that no other textual type covers, such as a guide or handbook.
     datacite: Text
+    nvs: http://vocab.nerc.ac.uk/collection/N06/current/N0600013/
+    nvs_match: exact
     coar: http://purl.org/coar/resource_type/c_18cf
     dcmi: http://purl.org/dc/dcmitype/Text
-    same_as: [http://purl.org/coar/resource_type/c_18cf, http://purl.org/dc/dcmitype/Text]
+    same_as: [http://purl.org/coar/resource_type/c_18cf, http://purl.org/dc/dcmitype/Text, http://vocab.nerc.ac.uk/collection/N06/current/N0600013/]
   - id: workflow
     label: Workflow
     definition: A structured series of steps that can be executed to produce an outcome, supporting reproducible work.
     datacite: Workflow
+    nvs: http://vocab.nerc.ac.uk/collection/N06/current/N0600014/
+    nvs_match: exact
     coar: http://purl.org/coar/resource_type/c_393c
-    same_as: [http://purl.org/coar/resource_type/c_393c]
+    same_as: [http://purl.org/coar/resource_type/c_393c, http://vocab.nerc.ac.uk/collection/N06/current/N0600014/]
   - id: other
     label: Other
     definition: Used only when no other value fits.
     datacite: Other
+    nvs: http://vocab.nerc.ac.uk/collection/N06/current/N0600015/
+    nvs_match: exact
     coar: http://purl.org/coar/resource_type/c_1843
-    same_as: [http://purl.org/coar/resource_type/c_1843]
+    same_as: [http://purl.org/coar/resource_type/c_1843, http://vocab.nerc.ac.uk/collection/N06/current/N0600015/]

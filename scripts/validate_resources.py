@@ -72,6 +72,23 @@ def main() -> int:
                 errors.append(f"_data/vocab/object_type.yml: '{t['id']}' and '{seen[val]}' both emit {val}; additionalType values must be unique per term")
             else:
                 seen[val] = t["id"]
+        # NVS N06 mapping: well-formed URI, match kind stated, exact matches unique and present in same_as
+        nvs_exact: dict[str, str] = {}
+        for t in vocabs["object_type"]["terms"]:
+            nvs = t.get("nvs")
+            if not nvs:
+                continue
+            if not re.match(r"^http://vocab\.nerc\.ac\.uk/collection/N06/current/N06\d{5}/$", nvs):
+                errors.append(f"_data/vocab/object_type.yml: '{t['id']}' nvs is not an N06 concept URI: {nvs}")
+            kind = t.get("nvs_match")
+            if kind not in ("exact", "broad"):
+                errors.append(f"_data/vocab/object_type.yml: '{t['id']}' nvs_match must be 'exact' or 'broad'")
+            elif kind == "exact":
+                if nvs in nvs_exact:
+                    errors.append(f"_data/vocab/object_type.yml: '{t['id']}' and '{nvs_exact[nvs]}' both claim an exact match to {nvs}")
+                nvs_exact[nvs] = t["id"]
+                if nvs not in (t.get("same_as") or []):
+                    errors.append(f"_data/vocab/object_type.yml: '{t['id']}' exact nvs match must also appear in same_as")
     titles: dict[str, str] = {}
     local_ids: dict[str, str] = {}        # exact id -> file
     local_ids_ci: dict[str, str] = {}     # lower-cased id -> file

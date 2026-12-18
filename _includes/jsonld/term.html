@@ -9,7 +9,10 @@ Unknown ids emit a DefinedTerm with only termCode so the build never breaks; CI 
 {"@type":"DefinedTerm","name":{{ t.label | jsonify }},"termCode":{{ t.id | jsonify }},"inDefinedTermSet":{{ set_url | jsonify }}
 {%- if t.definition %},"description":{{ t.definition | jsonify }}{% endif -%}
 {%- if t.same_as %}{% if t.same_as.size > 0 %},"sameAs":{{ t.same_as | jsonify }}{% endif %}{% endif -%}
-{%- if t.broad_match %},"broadMatch":{{ t.broad_match | jsonify }}{% endif -%}
+{%- assign bm_list = "" | split: "" -%}
+{%- if t.broad_match %}{% assign bm_list = bm_list | push: t.broad_match %}{% endif -%}
+{%- if t.nvs and t.nvs_match == "broad" %}{% assign bm_list = bm_list | push: t.nvs %}{% endif -%}
+{%- if bm_list.size == 1 %},"broadMatch":{{ bm_list[0] | jsonify }}{% elsif bm_list.size > 1 %},"broadMatch":{{ bm_list | jsonify }}{% endif -%}
 }
 {%- else -%}
 {"@type":"DefinedTerm","termCode":{{ include.term_id | jsonify }},"inDefinedTermSet":{{ set_url | jsonify }}}
