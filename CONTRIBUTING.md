@@ -27,7 +27,7 @@ The `_resources/_test-*.md` files are **validation fixtures**: each one breaks e
 | `license.id` | yes | SPDX id from `_data/licenses.yml` | License | e.g. `CC-BY-4.0` |
 | `version_date` | yes | `YYYY-MM-DD` | Version Date | date of the current version of the resource |
 | `authors[]` | no | `{name, type, orcid, ror, affiliation}` | Author(s) | `type` is `Person` or `Organization` |
-| `language` | no (default `en`) | BCP 47 | Primary Language | |
+| `language` | no (default `en`) | BCP 47 code (`en`, `fr`, `pt-BR`); the Issue form shows names from `_data/languages.yml` and stores the code | Primary Language | |
 | `keywords[]` | no | strings | Keyword(s) | facet labels are added automatically in the JSON-LD |
 | `audience[]` | no | ids from `_data/vocab/audience.yml` | Target Group | |
 | `learning_outcomes[]` | no | strings | Learning Outcome | one sentence each |

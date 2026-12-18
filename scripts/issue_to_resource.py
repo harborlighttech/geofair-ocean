@@ -14,7 +14,7 @@ import datetime as dt
 import re
 import sys
 
-from common import LOCAL_ID_RE, RESOURCES_DIR, dump_front_matter, guess_url_type, load_vocabs, slugify
+from common import LOCAL_ID_RE, RESOURCES_DIR, dump_front_matter, guess_url_type, load_languages, load_vocabs, slugify
 
 HEADING_RE = re.compile(r"^###\s+(.+?)\s*$", re.M)
 ID_RE = re.compile(r"\[([a-z0-9-]+)\]\s*$")
@@ -54,6 +54,16 @@ def checked(value: str) -> list[str]:
 def term_id(value: str) -> str | None:
     m = ID_RE.search(value or "")
     return m.group(1) if m else None
+
+
+def language_code(value: str, languages: list[dict]) -> str:
+    """Map the dropdown's display name ('French') to its code ('fr'); accept a bare
+    code too; anything else (incl. 'Other ...') falls back to 'en' for the reviewer to fix."""
+    v = (value or "").strip()
+    for x in languages:
+        if v.lower() == x["label"].lower() or v.lower() == x["id"].lower():
+            return x["id"]
+    return v if re.match(r"^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$", v) else "en"
 
 
 def lines(value: str) -> list[str]:
@@ -123,8 +133,7 @@ def main() -> int:
     authors = parse_people(f.get("authors", ""))
     if authors:
         data["authors"] = authors
-    lang = (f.get("language", "") or "en").split(" ")[0]
-    data["language"] = lang if re.match(r"^[a-z]{2,3}$", lang) else "en"
+    data["language"] = language_code(f.get("language", ""), load_languages())
     kws = [k.strip() for k in f.get("keywords", "").split(",") if k.strip()]
     if kws:
         data["keywords"] = kws

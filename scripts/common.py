@@ -12,6 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 RESOURCES_DIR = ROOT / "_resources"
 VOCAB_DIR = ROOT / "_data" / "vocab"
 LICENSES_FILE = ROOT / "_data" / "licenses.yml"
+LANGUAGES_FILE = ROOT / "_data" / "languages.yml"
 SCHEMA_FILE = ROOT / "schema" / "resource.schema.json"
 CONFIG_FILE = ROOT / "_config.yml"
 
@@ -52,6 +53,14 @@ def load_vocabs() -> dict[str, dict]:
 
 def load_licenses() -> dict:
     return load_yaml(LICENSES_FILE) or {}
+
+
+OTHER_LANGUAGE = "Other (say which in the description)"
+
+
+def load_languages() -> list[dict]:
+    """[{id: 'en', label: 'English'}, ...] in dropdown order (ids forced to str: YAML reads `no` as False)."""
+    return [{"id": str(x["id"]), "label": str(x["label"])} for x in (load_yaml(LANGUAGES_FILE) or [])]
 
 
 def split_front_matter(text: str) -> tuple[dict, str]:
